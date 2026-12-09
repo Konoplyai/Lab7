@@ -108,6 +108,7 @@
     line-height: 1.6;
     color: var(--color-text);
     background-color: var(--color-bg);
+    overflow-wrap: break-word;    /* довге слово переноситься, якщо не вміщується в рядок */
   }
 
   h1,
