@@ -1024,11 +1024,8 @@
     outline-offset: 2px;
   }
 
-  /* --- Картка товару: гнучкий контейнер-стовпчик --- */
+  /* --- Картка товару: з ЛР 7 - підсітка (див. блок Grid) --- */
   .product-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-m);
     min-inline-size: 0;
   }
 
@@ -1041,13 +1038,13 @@
     overflow-wrap: anywhere;    /* довга назва переноситься, а не розпирає картку */
   }
 
-  /* Нижня частина картки притиснута донизу: зовнішній відступ auto
-     забирає весь вільний простір над нею */
+  /* Нижня частина картки - гнучкий стовпчик; притискати її донизу
+     через margin-block-start: auto більше не потрібно, з ЛР 7 вона
+     стоїть у спільному рядку підсітки */
   .product-card__footer {
     display: flex;
     flex-direction: column;
     gap: var(--space-s);
-    margin-block-start: auto;
     padding-block-start: var(--space-m);
     border-block-start: var(--border-width) solid var(--color-border);
   }
@@ -1275,9 +1272,22 @@
   }
 
   .catalog__item {
-    display: grid;              /* картка розтягується на всю клітинку */
     min-inline-size: 0;
     margin: 0;
+  }
+
+  /* --- Підсітка: назви, зображення, описи й нижні частини карток
+     одного ряду стоять на спільних горизонталях ---
+     Підсітка передає доріжки лише безпосереднім дітям, тому її
+     оголошено двічі: на <li> (дитина сітки .catalog__list) і на
+     <article> (дитина <li>). span 4 - за кількістю дітей картки:
+     h3, img, p.product-card__description, div.product-card__footer. */
+  .catalog__item,
+  .product-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: var(--space-m);    /* усередині картки відступ менший, ніж між рядами карток */
   }
 
   /* Порожній стан (у ЛР 8 його створюватиме JavaScript): на всю ширину сітки */
