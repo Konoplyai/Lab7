@@ -640,7 +640,7 @@
 /* ---------- Шар components: форми ---------- */
 @layer components {
   .form {
-    max-inline-size: 40rem;
+    max-inline-size: 60rem;
   }
 
   .form__group,
@@ -1287,8 +1287,10 @@
      стовпці списку, і всі значення вирівняні по одній вертикалі */
   .product__details {
     display: grid;
-    grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr);
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);   /* назви за вмістом, але не ширші за 45% */
     column-gap: var(--space-m);
+    overflow-wrap: break-word;  /* довге слово значення переноситься в межах свого стовпця */
+    hyphens: auto;
   }
 
   /* Декоративна смуга над списком. Псевдоелемент сіткового контейнера
@@ -1320,6 +1322,43 @@
 
   .product__detail .product__category {
     justify-self: start;        /* бейдж не розтягується на всю клітинку */
+  }
+
+  /* --- Форми: сітка полів ---
+     Поля стають у стовпці по 15rem: на широкому екрані в кілька
+     стовпців, на вузькому в один. Порядок у сітці - порядок розмітки,
+     тож Tab іде зліва направо й згори донизу */
+  .form,
+  .form__group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-m) var(--space-l);
+    align-items: start;
+  }
+
+  /* Кожна група <fieldset> - окрема сітка; <legend> лишається заголовком
+     групи (браузер не робить його елементом сітки) */
+  .form__group,
+  .form__field,
+  .form__actions {
+    margin: 0;
+    min-inline-size: 0;
+  }
+
+  /* Поле форми - елемент сітки, а не абзац тексту: обмеження довжини
+     рядка .product__section p (65ch) до нього не застосовується */
+  .form .form__field {
+    max-inline-size: none;
+  }
+
+  /* На всю ширину: групи, багаторядкові поля (:has(textarea)),
+     прапорці, групи перемикачів і рядок кнопок */
+  .form > .form__group,
+  .form__field:has(textarea),
+  .form__field--check,
+  .form__options,
+  .form__actions {
+    grid-column: 1 / -1;
   }
 
   /* --- кінець блоку Grid --- */
