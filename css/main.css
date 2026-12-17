@@ -4,6 +4,8 @@
    Порядок шарів: reset → base → components → utilities.
    ЛР 6: компонування компонентів засобами Flexbox (окремий
    блок шару components наприкінці файлу).
+   ЛР 7: каркас сторінок і сітки однакових елементів засобами
+   CSS Grid (ще один блок шару components після блоку Flexbox).
    Правила пізнішого шару перемагають правила ранішого
    незалежно від специфічності селекторів.
    ========================================================= */
@@ -1232,6 +1234,54 @@
   }
 
   /* --- кінець блоку компонування --- */
+}
+
+/* ---------- Шар components: компонування Grid (ЛР 7) ----------
+   Grid - для каркаса сторінки і сіток однакових елементів (каталог,
+   деталі, поля форм). Компоненти з елементами різного розміру лишились
+   на Flexbox. Медіазапитів немає: кількість стовпців обирають auto-fill
+   і auto-fit. Явне розміщення, order і dense не змінюють порядку:
+   усі елементи стоять у сітці в порядку розмітки. */
+@layer components {
+
+  /* --- Каркас сторінки: іменовані області --- */
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);   /* довгий вміст не розширює сторінку */
+    grid-template-rows: auto 1fr auto auto;   /* рядок main забирає вільну висоту */
+    grid-template-areas:
+      "header"
+      "main"
+      "aside"
+      "footer";
+    min-block-size: 100dvh;                   /* підвал притиснутий до низу вікна */
+  }
+
+  .page__header {
+    grid-area: header;
+  }
+
+  .page__main {
+    grid-area: main;
+    inline-size: 100%;          /* інакше з margin-inline: auto ширина була б за вмістом */
+  }
+
+  .page__aside {
+    grid-area: aside;
+    inline-size: 100%;
+  }
+
+  .page__footer {
+    grid-area: footer;
+  }
+
+  .not-found__lead {
+    max-inline-size: var(--text-width);
+    font-size: var(--text-l);
+    color: var(--color-text-muted);
+  }
+
+  /* --- кінець блоку Grid --- */
 }
 
 /* ---------- Шар base: темна тема ----------
