@@ -1103,58 +1103,6 @@
     margin: 0;
   }
 
-  /* --- Сторінка деталей: зображення й характеристики поруч --- */
-  .product__overview {
-    display: flex;
-    flex-wrap: wrap;            /* коли ширини бракує, блоки стають один під одним */
-    align-items: flex-start;
-    gap: var(--space-l) var(--space-xl);
-    margin-block: var(--space-l);
-  }
-
-  .product__overview .product__figure {
-    flex: 3 1 22rem;
-    min-inline-size: 0;
-  }
-
-  .product__characteristics {
-    flex: 2 1 20rem;
-    min-inline-size: 0;
-  }
-
-  .product__characteristics h2 {
-    margin-block-start: 0;
-  }
-
-  /* Пара «назва - значення» в рядок; назви однакової ширини,
-     тож значення вирівняні по одній вертикалі. Сам список
-     визначень лишається звичайним блоком */
-  .product__detail {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-xs) var(--space-m);
-    padding-block: var(--space-s);
-    border-block-end: var(--border-width) solid var(--color-surface-alt);
-  }
-
-  .product__detail:last-child {
-    border-block-end: 0;
-  }
-
-  .product__detail dt {
-    flex: 0 0 9rem;
-  }
-
-  .product__detail dd {
-    flex: 1 1 10rem;
-    min-inline-size: 0;
-  }
-
-  .product__detail .product__category {
-    flex: none;                 /* бейдж не розтягується на всю ширину */
-  }
-
   /* --- Форми: група перемикачів у рядок --- */
   .form__options {
     display: flex;
@@ -1306,6 +1254,72 @@
   .product-card__image {
     aspect-ratio: 4 / 3;
     object-fit: cover;
+  }
+
+  /* --- Сторінка деталей: зображення й характеристики у двох стовпцях,
+     решта на всю ширину. Стовпців не більше двох: мінімальна ширина -
+     більша з 20rem і половини рядка; на вузькому екрані - один стовпець --- */
+  .product {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(20rem, (100% - var(--space-xl)) / 2)), 1fr));
+    column-gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .product > * {
+    grid-column: 1 / -1;        /* заголовок, навігація, опис, таблиці, відгук */
+    min-inline-size: 0;
+  }
+
+  .product > .product__figure,
+  .product > .product__characteristics {
+    grid-column: auto;          /* по одній клітинці, поруч */
+    margin-block-start: var(--space-l);
+  }
+
+  .product__characteristics h2 {
+    margin-block-start: 0;
+  }
+
+  /* --- Список характеристик: сітка «назва - значення» ---
+     Назви в першому стовпці, значення в другому. Кожна пара загорнута
+     в div, тому div - підсітка за стовпцями: dt і dd стають у спільні
+     стовпці списку, і всі значення вирівняні по одній вертикалі */
+  .product__details {
+    display: grid;
+    grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr);
+    column-gap: var(--space-m);
+  }
+
+  /* Декоративна смуга над списком. Псевдоелемент сіткового контейнера
+     сам стає елементом сітки: без grid-column він займав би першу
+     клітинку, і перша пара зсувалася б на наступний рядок */
+  .product__details::before {
+    content: "";
+    grid-column: 1 / -1;
+    block-size: 4px;
+    margin-block-end: var(--space-s);
+    border-radius: var(--radius-pill);
+    background-image: linear-gradient(90deg, var(--color-accent), var(--badge-seedlings));
+  }
+
+  .product__detail {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    padding: var(--space-s);
+    border-radius: var(--radius-s);
+  }
+
+  /* Чергування тла пар: :nth-child рахує лише справжні елементи,
+     псевдоелемент ::before на нумерацію не впливає */
+  .product__detail:nth-child(even) {
+    background-color: var(--color-surface-alt);
+  }
+
+  .product__detail .product__category {
+    justify-self: start;        /* бейдж не розтягується на всю клітинку */
   }
 
   /* --- кінець блоку Grid --- */
